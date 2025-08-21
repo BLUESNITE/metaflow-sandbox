@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: metaflow-hello
+  namespace: moon-dev
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: metaflow
+          image: ghcr.io/your-id/metaflow-hello:0.1.0  # ← 실제 레지스트리/태그로 변경
+          imagePullPolicy: IfNotPresent
+          command: ["python"]
+          args: ["flow.py", "run"]
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"

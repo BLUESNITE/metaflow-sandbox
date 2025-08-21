@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: metaflow-hello
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/your-id/metaflow-hello.git   # ← 실제 Git URL
+    targetRevision: main                                     # ← 브랜치/태그
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: moon-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
